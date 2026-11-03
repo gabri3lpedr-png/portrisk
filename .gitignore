@@ -1,0 +1,6 @@
+.venv/
+data/cache/
+__pycache__/
+.ipynb_checkpoints/
+# Created by "pip install -e ." - regenerated on install, so not worth tracking.
+*.egg-info/
