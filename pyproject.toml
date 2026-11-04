@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "riskgauge"
+name = "portrisk"
 version = "0.1.0"
 description = "A small Python library for portfolio risk analysis."
 readme = "README.md"

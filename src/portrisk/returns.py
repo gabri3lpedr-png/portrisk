@@ -3,7 +3,7 @@
 import numpy as np
 import pandas as pd
 
-from riskgauge.data import validate_weights
+from portrisk.data import validate_weights
 
 
 def simple_returns(prices: pd.Series | pd.DataFrame) -> pd.Series | pd.DataFrame:

@@ -4,3 +4,5 @@ __pycache__/
 .ipynb_checkpoints/
 # Created by "pip install -e ." - regenerated on install, so not worth tracking.
 *.egg-info/
+# Local build prompt, used while working but not part of the project.
+STAGE1_PROMPT.md

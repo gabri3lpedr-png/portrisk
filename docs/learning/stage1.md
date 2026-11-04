@@ -24,7 +24,7 @@ see `ModuleNotFoundError`, the usual cause is that you forgot this step.
 `.venv` is not committed to git because it is large and specific to your machine. Anyone can rebuild
 it from `requirements.txt`.
 
-`pip install -e .` tells Python "the `riskgauge` package lives in `src/`". The `-e` means *editable*:
+`pip install -e .` tells Python "the `portrisk` package lives in `src/`". The `-e` means *editable*:
 your code changes take effect straight away, with no reinstalling.
 
 ### Imports
@@ -34,7 +34,7 @@ Python starts with few tools. `import` brings in more.
 import numpy as np                          # load numpy and call it "np" for short
 import pandas as pd                         # the same for pandas
 from pathlib import Path                    # take just one thing out of a module
-from riskgauge.data import validate_weights # the same, from our own code
+from portrisk.data import validate_weights # the same, from our own code
 ```
 
 ### Functions
@@ -424,7 +424,7 @@ Run these in a Python session, after `.venv\Scripts\activate` and then `python`.
 
 ```python
 import pandas as pd
-from riskgauge.returns import simple_returns, cumulative_returns
+from portrisk.returns import simple_returns, cumulative_returns
 
 returns = simple_returns(pd.Series([50.0, 55.0, 44.0]))
 print(returns)
@@ -433,7 +433,7 @@ print(cumulative_returns(returns))
 
 Do your answers match? Why does the final growth figure equal `44 / 50`?
 
-**2. Break the code on purpose.** In `src/riskgauge/risk.py`, inside `volatility`, change `ddof=1` to `ddof=0`. Run
+**2. Break the code on purpose.** In `src/portrisk/risk.py`, inside `volatility`, change `ddof=1` to `ddof=0`. Run
 `pytest`. Three tests should fail. Read the first failure message and work out which numbers it is comparing. Then
 change it back and confirm that everything passes. A test's value is that it fails when the code goes wrong.
 
@@ -441,8 +441,8 @@ change it back and confirm that everything passes. A test's value is that it fai
 
 ```python
 import pandas as pd
-from riskgauge.returns import portfolio_returns
-from riskgauge.risk import volatility
+from portrisk.returns import portfolio_returns
+from portrisk.risk import volatility
 
 returns = pd.DataFrame({
     "A": [0.01, -0.01, 0.01, -0.01],

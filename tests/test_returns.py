@@ -5,7 +5,7 @@ import math
 import pandas as pd
 import pytest
 
-from riskgauge.returns import (
+from portrisk.returns import (
     cumulative_returns,
     log_returns,
     portfolio_returns,

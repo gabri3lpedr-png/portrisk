@@ -1,4 +1,4 @@
-# riskgauge progress
+# portrisk progress
 
 ## Stage 1: setup, data, returns, volatility (complete, 3 Nov 2026)
 
@@ -20,15 +20,10 @@
 ### Known issues
 - Norton Antivirus blocks live yfinance downloads on this laptop with a certificate error, which yfinance reports
   as "possibly delisted". The workaround is in `docs/learning/stage1.md`, Part 4. Cached data is not affected.
-- The project sits inside OneDrive, which also syncs `.venv` and `.git`. Moving it outside OneDrive
-  (for example to `C:\dev\riskgauge`) would avoid slow syncing and possible sync conflicts in `.git`.
 - `requirements.txt` does not pin versions, as requested, so a future install may get newer packages.
 
 ### Open questions
-1. Is `riskgauge` the final repo name?
-2. Keep the made-up example portfolio, or choose your own?
-3. Should `STAGE1_PROMPT.md` and `riskgauge_handoff.md` stay out of git? They are currently uncommitted, because the
-   repo becomes public at Stage 5 and the handoff contains personal planning notes.
-4. Is the git identity right? It was set for this repo only, as `Gabriel Pedras`.
+1. The project is no longer backed up by OneDrive. It needs a private GitHub repo.
+2. Is the git identity right? It was set for this repo only, as `Gabriel Pedras`.
 
 ## Stage 2: VaR, CVaR, maximum drawdown, Sharpe, Sortino (not started)

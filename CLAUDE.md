@@ -1,4 +1,4 @@
-# riskgauge — project rules for Claude Code
+# portrisk — project rules for Claude Code
 
 ## What this project is
 A small Python library for portfolio risk analysis plus a Streamlit dashboard on top of it.
@@ -21,8 +21,8 @@ He must be able to explain every line in an interview. Code quality matters more
 
 ## Structure
 ```
-riskgauge/
-├── src/riskgauge/
+portrisk/
+├── src/portrisk/
 │   ├── __init__.py
 │   ├── data.py          # download + cache prices
 │   ├── returns.py       # simple, log, portfolio, cumulative returns

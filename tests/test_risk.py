@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from riskgauge.risk import rolling_volatility, volatility
+from portrisk.risk import rolling_volatility, volatility
 
 
 def test_volatility_matches_numpy_std_with_ddof_1() -> None:

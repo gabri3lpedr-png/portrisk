@@ -1,4 +1,4 @@
-# riskgauge
+# portrisk
 
 A small Python library for portfolio risk analysis, with a Streamlit dashboard on top of it.
 Work in progress: see [PROGRESS.md](PROGRESS.md) for the current status.

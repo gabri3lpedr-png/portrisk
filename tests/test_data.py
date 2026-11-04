@@ -5,7 +5,7 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from riskgauge.data import load_prices, validate_weights
+from portrisk.data import load_prices, validate_weights
 
 
 def fake_download(tickers: list[str], **kwargs: object) -> pd.DataFrame:
@@ -21,7 +21,7 @@ def test_load_prices_returns_requested_columns_and_drops_empty_rows(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Columns follow the requested order, and the all-missing row is removed."""
-    monkeypatch.setattr("riskgauge.data.yf.download", fake_download)
+    monkeypatch.setattr("portrisk.data.yf.download", fake_download)
 
     prices = load_prices(["MSFT", "AAPL"], "2024-01-02", "2024-01-05", cache_dir=tmp_path)
 
@@ -34,14 +34,14 @@ def test_load_prices_second_call_uses_cache(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """A repeat request is served from the CSV, even with tickers in a new order."""
-    monkeypatch.setattr("riskgauge.data.yf.download", fake_download)
+    monkeypatch.setattr("portrisk.data.yf.download", fake_download)
     first = load_prices(["AAPL", "MSFT"], "2024-01-02", "2024-01-05", cache_dir=tmp_path)
 
     def fail_if_called(*args: object, **kwargs: object) -> None:
         """Stand in for a download that must not happen."""
         raise AssertionError("The cache should have been used")
 
-    monkeypatch.setattr("riskgauge.data.yf.download", fail_if_called)
+    monkeypatch.setattr("portrisk.data.yf.download", fail_if_called)
     second = load_prices(["MSFT", "AAPL"], "2024-01-02", "2024-01-05", cache_dir=tmp_path)
 
     pd.testing.assert_frame_equal(first, second[["AAPL", "MSFT"]])
@@ -58,7 +58,7 @@ def test_load_prices_rejects_ticker_with_no_data_and_does_not_cache(
         data[("Close", "BADTICKER")] = float("nan")
         return data
 
-    monkeypatch.setattr("riskgauge.data.yf.download", download_with_bad_ticker)
+    monkeypatch.setattr("portrisk.data.yf.download", download_with_bad_ticker)
 
     with pytest.raises(ValueError, match="BADTICKER"):
         load_prices(["AAPL", "BADTICKER"], "2024-01-02", "2024-01-05", cache_dir=tmp_path)
@@ -69,7 +69,7 @@ def test_load_prices_rejects_empty_download(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """A completely empty download raises an error and leaves nothing in the cache."""
-    monkeypatch.setattr("riskgauge.data.yf.download", lambda *a, **k: pd.DataFrame())
+    monkeypatch.setattr("portrisk.data.yf.download", lambda *a, **k: pd.DataFrame())
 
     with pytest.raises(ValueError, match="No data"):
         load_prices(["AAPL"], "2024-01-02", "2024-01-05", cache_dir=tmp_path)
