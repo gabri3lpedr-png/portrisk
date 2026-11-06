@@ -26,4 +26,37 @@
 1. The project is no longer backed up by OneDrive. It needs a private GitHub repo.
 2. Is the git identity right? It was set for this repo only, as `Gabriel Pedras`.
 
-## Stage 2: VaR, CVaR, maximum drawdown, Sharpe, Sortino (not started)
+## Stage 2: VaR, CVaR, maximum drawdown, Sharpe, Sortino (complete, 6 Nov 2026)
+
+### What was built
+- `risk.py`: `historical_var`, `historical_cvar`, `parametric_var`, `parametric_cvar` (normal curve, via scipy),
+  `drawdown`, `max_drawdown`.
+- `performance.py`: `annualised_return`, `sharpe_ratio`, `downside_deviation`, `sortino_ratio`,
+  `benchmark_comparison` (portfolio vs SPY over shared dates).
+- `notebooks/demo.ipynb`: Stage 2 section with a per-asset risk table and the portfolio against SPY.
+- `docs/learning/stage2.md`: beginner learning note.
+
+### Conventions decided this stage
+- VaR, CVaR and maximum drawdown are positive losses (bigger = riskier, like volatility). The day-by-day drawdown
+  series is negative. VaR and CVaR are one-day figures at 95% by default.
+- Sharpe and Sortino use the simple average return times 252 and an annual risk-free rate (default 0.04).
+  `annualised_return` is the compound rate (CAGR), used in the benchmark table.
+- Downside deviation divides by all days (n, not n - 1), with the risk-free rate as the target.
+- Measures with nothing to measure, or no risk to divide by, return NaN rather than 0 or infinity.
+
+### Test status
+- 103 of 103 tests pass, with no network access (Python 3.14.8, pandas 3.1.1, scipy 1.18.1).
+- Five deliberate bugs were planted in a scratch copy (drawdown ignoring the starting value, CVaR dropping the cutoff day,
+  no rounding of 1 - confidence, Sortino dividing by bad days only, missing days counted as time). The tests caught all five.
+- Live check for 6 Nov 2023 to 5 Nov 2026 (752 days), risk-free rate 4%: portfolio Sharpe 1.49 (SPY 1.03), maximum
+  drawdown 17.66% (SPY 18.76%), 95% one-day historical VaR 1.41%, CVaR 2.14%. A separate plain-numpy calculation
+  gives the same figures exactly.
+
+### Open questions
+1. Stage 4 needs one VaR for the Risk Score: historical or parametric? Historical is the current default in the
+   benchmark table.
+2. The risk-free rate is a fixed 4%. A real 3-month Treasury yield series would be more accurate, at the cost of
+   another download.
+3. Still open from Stage 1: no GitHub remote yet, so the commits exist only on this laptop.
+
+## Stage 3: correlation, covariance, portfolio variance, validation vs FinanceToolkit (not started)
