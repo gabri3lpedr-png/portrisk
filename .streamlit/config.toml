@@ -1,0 +1,4 @@
+# The chart colours were chosen for a white background.
+[theme]
+base = "light"
+primaryColor = "#257de0"

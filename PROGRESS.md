@@ -103,4 +103,33 @@
 ### Test status
 - 144 of 144 tests pass, with no network access.
 
-## Stage 5: Streamlit dashboard (not started)
+## Stage 5: Streamlit dashboard (complete, 12 Dec 2026)
+
+### What was built
+- `app/streamlit_app.py`: sidebar inputs, Risk Score, tiles, charts, benchmark table and Excel download.
+- `app/charts.py`: the Plotly charts, kept apart so that neither file gets long. Not in the original plan.
+- `.streamlit/config.toml`: light theme. `requirements.txt`: streamlit, plotly, openpyxl, and portrisk itself (`-e .`).
+
+### Test status
+- 163 of 163 tests pass, with no network access. The dashboard tests run the whole page on made-up prices.
+- Checked by hand on live data in Chrome: all 7 charts render, the Excel file opens, and a wrong ticker shows a message.
+
+### Good to know
+- Only days when every asset traded are used. With Bitcoin in the portfolio, weekend moves count on Monday.
+- The confidence setting changes the VaR tile, the histogram and the Excel file. The Risk Score always uses 95%.
+
+### Deploy
+Nobody but the owner can do this, because it needs his GitHub and Streamlit logins.
+1. Create an empty repository on github.com named `portrisk`, without a README.
+2. In the project folder, run the following, with your own GitHub username:
+   `git remote add origin https://github.com/USERNAME/portrisk.git` and then `git push -u origin main`
+3. Go to https://share.streamlit.io, sign in with GitHub, and choose **Create app**.
+4. Pick the repository, branch `main`, and main file path `app/streamlit_app.py`.
+5. Open **Advanced settings** and set the Python version to **3.14**, the version used here. It is set only in this
+   menu, and changing it later means deleting the app and deploying it again. No secrets are needed.
+6. Choose **Deploy**. The first build takes a few minutes. Then open the app and check that the charts load.
+
+Yahoo Finance sometimes blocks shared cloud servers. If prices do not load there but do on this laptop, that is the
+likely cause. Wait and reload the page.
+
+## Stage 6: README, methodology, interview prep (not started)

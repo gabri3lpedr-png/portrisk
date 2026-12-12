@@ -1,6 +1,11 @@
+# The portrisk library itself. Streamlit Cloud installs only what is in this file.
+-e .
 pandas
 numpy
 scipy
 yfinance
 pytest
 jupyter
+streamlit
+plotly
+openpyxl
