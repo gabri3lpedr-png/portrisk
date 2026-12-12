@@ -139,6 +139,27 @@ likely cause. Wait and reload the page.
 - `docs/methodology.md`: formulas, conventions, score design, calibration, validation, limitations.
 - `docs/interview_prep.md`: 15 likely questions with answers.
 
+## Dashboard redesign (complete, 12 Dec 2026)
+
+### What was built
+- `.streamlit/config.toml`: colours and Google fonts (Archivo for headings and figures, Geist for text). Light theme only.
+- `app/style.css`: everything the theme settings cannot do. Loaded once, at the top of `main`.
+- `app/charts.py`: one Plotly template, "portrisk", shared by every chart. The Risk Score dial now marks the reference
+  portfolios from `docs/calibration.md`.
+- `app/streamlit_app.py`: four tabs, cards, metric hints, grouped inputs, a reset button and a footer.
+
+### Good to know
+- The bars beside the dial used to show sub-scores out of 100. They now show the points each metric adds to the score
+  (weight * sub-score), so they add up to the Risk Score. The sub-scores are still in the hover text and the Excel file.
+- `REFERENCE_SCORES` and `LEVEL_LIMITS` in `charts.py` are copied from `docs/calibration.md` and `score.risk_level`. If
+  either changes, change them too.
+- `style.css` relies on names inside Streamlit's pages (`data-testid`). A Streamlit update could rename them, which would
+  affect the look but not the numbers.
+
+### Test status
+- 163 of 163 tests pass. No test, metric or library code was changed.
+- Checked on live data at 1440, 768 and 390 pixels wide.
+
 ## Final status
 - All six stages are complete. 163 of 163 tests pass, with no network access.
 - Risk Scores: Cash 0.0, 60/40 19.8, S&P 500 28.6, NVIDIA 73.7, Bitcoin 81.5. Default portfolio 26.7.

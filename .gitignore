@@ -7,3 +7,9 @@ __pycache__/
 # Local build prompt, used while working but not part of the project.
 STAGE1_PROMPT.md
 FINISH_PROMPT.md
+UI_PROMPT.md
+# Design tools used while styling the dashboard, and their working files.
+.taste-skill/
+.claude/skills/
+portrisk-design-skills/
+portrisk-design-skills.zip

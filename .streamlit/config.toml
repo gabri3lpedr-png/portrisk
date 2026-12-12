@@ -1,4 +1,25 @@
-# The chart colours were chosen for a white background.
+# One light theme, on purpose. The four risk colours were chosen to read on white,
+# and a dark version would need its own set for the charts, the cards and the tables.
 [theme]
 base = "light"
-primaryColor = "#257de0"
+primaryColor = "#0f6a9c"
+backgroundColor = "#f2f4f7"
+secondaryBackgroundColor = "#e9edf1"
+textColor = "#12181d"
+linkColor = "#0f6a9c"
+borderColor = "#dfe4e9"
+baseRadius = "6px"
+buttonRadius = "6px"
+showWidgetBorder = true
+font = "Geist:https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap"
+headingFont = "Archivo:https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&display=swap"
+headingFontSizes = ["2rem", "1.0625rem", "1rem"]
+headingFontWeights = [700, 600, 600]
+
+[theme.sidebar]
+backgroundColor = "#f2f4f7"
+secondaryBackgroundColor = "#ffffff"
+
+# Hides the Deploy button and the theme menu, which visitors do not need.
+[client]
+toolbarMode = "minimal"

@@ -33,7 +33,8 @@ portrisk/
 │   └── score.py         # Risk Score out of 100
 ├── app/
 │   ├── streamlit_app.py # page layout and inputs
-│   └── charts.py        # plotly charts
+│   ├── charts.py        # plotly charts
+│   └── style.css        # look of the page, beyond .streamlit/config.toml
 ├── scripts/calibrate_score.py
 ├── notebooks/           # demo.ipynb, validation.ipynb
 ├── tests/

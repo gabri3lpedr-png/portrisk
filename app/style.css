@@ -1,0 +1,257 @@
+/* Look of the dashboard. Colours and fonts shared with Streamlit's own widgets are
+   in .streamlit/config.toml. This file covers what the theme settings cannot do.
+   "st-key-..." is the class Streamlit gives to anything created with key="...". */
+
+:root {
+  --surface: #ffffff;
+  --line: #dfe4e9;
+  --ink: #12181d;
+  --muted: #56616b; /* the lightest grey used for words: over 4.5:1 on the page colour */
+}
+
+/* ---------- page ---------- */
+
+/* Streamlit leaves about 100px empty above the page. */
+[data-testid="stMainBlockContainer"] {
+  max-width: 1240px;
+  padding: 32px 32px 40px;
+}
+
+/* Keeps the button that opens the sidebar, without a bar across the page. */
+[data-testid="stHeader"] {
+  background: transparent;
+}
+
+/* Streamlit fades captions until they are hard to read. */
+[data-testid="stCaptionContainer"] {
+  opacity: 1;
+}
+
+[data-testid="stCaptionContainer"] p {
+  color: var(--muted);
+  font-size: 14px;
+  text-wrap: pretty; /* no single word left alone on the last line */
+}
+
+[data-testid="stAlert"] {
+  margin-top: 16px;
+}
+
+/* ---------- header ---------- */
+
+.brand {
+  display: grid;
+  grid-template-columns: 52px auto;
+  column-gap: 14px;
+  align-items: center;
+}
+
+/* The logo is the Risk Score dial in miniature. */
+.brand::before {
+  content: "";
+  width: 52px;
+  height: 52px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 52' fill='none' stroke-width='8'%3E%3Cpath d='M6 38a20 20 0 0 1 40 0' stroke='%23c3ced7'/%3E%3Cpath d='M6 38A20 20 0 0 1 20 19' stroke='%230f6a9c'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.brand h1 {
+  padding: 0;
+  font-stretch: 118%;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.brand p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.period {
+  text-align: right;
+}
+
+.period strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.period span {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ---------- tabs ---------- */
+
+[data-testid="stTabs"] {
+  margin-top: 8px;
+}
+
+[data-testid="stTabs"] [role="tab"] p {
+  font-size: 16px;
+}
+
+/* ---------- cards ---------- */
+
+[class*="st-key-card_"] {
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+[class*="st-key-card_"] h2 {
+  padding: 0;
+}
+
+/* ---------- Risk Score ---------- */
+
+/* One pale tint and one dark ink per level. The words carry the meaning too. */
+.level {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-family: Archivo, sans-serif;
+  font-size: 22px;
+  font-stretch: 112%;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.level-low {
+  background: #dcf3e5;
+  color: #0d4a2a;
+}
+
+.level-moderate {
+  background: #fdefc3;
+  color: #5c4000;
+}
+
+.level-high {
+  background: #fde2d2;
+  color: #7a2c06;
+}
+
+.level-very-high {
+  background: #fadadd;
+  color: #7d0d1d;
+}
+
+[data-testid="stMarkdownContainer"] p.driver {
+  max-width: 46ch;
+  margin: 14px 0 0;
+  font-size: 18px;
+  line-height: 1.45;
+  text-wrap: balance; /* two lines of similar length */
+}
+
+/* ---------- metric tiles ---------- */
+
+[data-testid="stMetricLabel"] p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+[data-testid="stMetricValue"] {
+  font-family: Archivo, sans-serif;
+  font-size: 30px;
+  font-stretch: 112%;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- benchmark table ---------- */
+
+[data-testid="stTable"] > div {
+  border: 0;
+}
+
+[data-testid="stTable"] table {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-testid="stTable"] :is(th, td) {
+  padding: 9px 0;
+  border-color: #eceff2;
+  border-width: 0 0 1px;
+}
+
+[data-testid="stTable"] tr > :first-child {
+  padding-left: 0;
+  color: var(--ink);
+}
+
+/* Right-aligned, so the digits line up and can be compared. */
+[data-testid="stTable"] :is(td, thead th) [data-testid="stMarkdownContainer"] {
+  display: block;
+  width: auto;
+  text-align: right;
+}
+
+[data-testid="stTable"] tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+/* ---------- footer ---------- */
+
+.st-key-footer {
+  margin-top: 8px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+/* ---------- tablet and phone ---------- */
+
+@media (max-width: 1100px) {
+  /* The dial above its explanation, because both need the width. */
+  .st-key-card_score [data-testid="stHorizontalBlock"] {
+    flex-direction: column;
+  }
+
+  .st-key-card_score [data-testid="stColumn"] {
+    width: 100%;
+  }
+
+  /* Two tiles side by side. Streamlit would squeeze four, or stack them on a phone. */
+  .st-key-tiles [data-testid="stHorizontalBlock"] {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .st-key-tiles [data-testid="stColumn"] {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  [data-testid="stMainBlockContainer"] {
+    padding: 56px 16px 32px; /* room for the button that opens the sidebar */
+  }
+
+  .brand h1 {
+    font-size: 28px;
+  }
+
+  .period {
+    margin-top: 8px;
+    text-align: left;
+  }
+
+  [class*="st-key-card_"] {
+    padding: 16px;
+  }
+
+  /* The dial is limited by the width here, which leaves empty bands above and below. */
+  .st-key-gauge {
+    margin: -32px 0;
+  }
+
+  .st-key-tiles [data-testid="stMetricValue"] {
+    font-size: 26px;
+  }
+}
