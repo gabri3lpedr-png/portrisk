@@ -3,6 +3,11 @@
 Read this with `src/portrisk/risk.py` and `src/portrisk/performance.py` open beside it. Stage 1's note covers the
 basics (functions, Series vs DataFrame, `.std()`). This note only explains what is new.
 
+> **Updated in December 2026.** Two conventions changed after this note was first written. The risk-free rate is now
+> turned into a daily rate by compounding, `(1 + 0.04) ** (1 / 252) - 1`, instead of dividing by 252. Sharpe and Sortino
+> are now 0, not `NaN`, when there is no risk to divide by. The text and code below describe the new version. The
+> results in Part 4 are from 5 Nov 2026 and used the old one, which changes the Sharpe ratios by less than 0.01.
+
 **What Stage 2 does, in one sentence:** it answers "how bad can a day get?" (VaR, CVaR), "what was the worst fall?"
 (maximum drawdown) and "was the return worth the risk?" (Sharpe, Sortino), for each asset, the portfolio and SPY.
 
@@ -98,10 +103,10 @@ Two details that are easy to get wrong, and good interview answers:
 2. It divides by `n`, not `n - 1`. Volatility uses `n - 1` because the mean is estimated from the same data. Here the
    target is fixed in advance, so nothing is estimated and no correction is needed.
 
-### Why "unknown" (NaN) instead of infinity
+### Why 0 instead of infinity
 If returns never vary, volatility is 0 and Sharpe would be "divide by zero", which is infinity. Infinity would look
-like a perfect score. With no risk, the ratio simply means nothing, so the code returns `NaN` ("not a number"). The
-same applies with no data at all: VaR of an empty series is "unknown", not "0% risk".
+like a perfect score. No risk was taken, so no reward for risk was earned, and the code returns 0. Having no data at
+all is different: the code then returns `NaN` ("not a number"), so VaR of an empty series is "unknown", not "0% risk".
 
 ---
 
@@ -138,7 +143,7 @@ if isinstance(returns, pd.DataFrame):
 
 If given a whole table, the function hands each column (a Series) back to *itself*. Each of those calls skips the
 `if`, because a column is not a DataFrame, and does the real work. This keeps one copy of the logic, and it means
-one riskless asset in a table gets `NaN` without spoiling the other columns.
+one riskless asset in a table gets 0 without spoiling the other columns.
 
 In tests, `Callable` (from `collections.abc`) is the type hint for "a function", and stacking two
 `@pytest.mark.parametrize` lines runs the test for every *combination*: 4 functions times 4 bad inputs = 16 tests.
@@ -244,11 +249,13 @@ Returns that never change *should* have a volatility of exactly 0, but approxima
 `1e-17` instead. Anything below `1e-12` is treated as zero. Real daily volatility is near `0.01`, far above this.
 
 ```python
-if pd.isna(risk) or risk < _ZERO_RISK:
+if pd.isna(risk):
     return float("nan")
+if risk < _ZERO_RISK:
+    return 0.0
 return float(reward / risk)
 ```
-No risk, or unknown risk, gives "unknown". Otherwise divide. `float(...)` makes sure a plain number comes back.
+Unknown risk gives "unknown". No risk gives 0. Otherwise divide. `float(...)` makes sure a plain number comes back.
 
 #### `annualised_return`
 ```python
@@ -273,11 +280,11 @@ Multiply all the `(1 + R)` together to get the final value of 1 unit, then scale
 
 #### `sharpe_ratio`
 ```python
-annual_excess = returns.mean() * periods - risk_free_rate
+annual_excess = (returns.mean() - _daily_rate(risk_free_rate, periods)) * periods
 annual_vol = volatility(returns, periods=periods)
 return _safe_ratio(annual_excess, annual_vol)
 ```
-Average daily return times 252, minus cash, divided by Stage 1's annualised volatility.
+Average daily return above cash, times 252, divided by Stage 1's annualised volatility.
 
 **Why the simple average and not `annualised_return`?** The Sharpe ratio compares the mean and the standard deviation
 *of the same daily returns*. The compound rate is a different quantity: it is lower than the simple average whenever returns vary
@@ -286,11 +293,11 @@ are correct for their purpose. Know which one you are quoting.
 
 #### `downside_deviation`
 ```python
-target = annual_target / periods
+target = _daily_rate(annual_target, periods)
 shortfall = (returns - target).clip(upper=0)
 deviation = np.sqrt((shortfall**2).mean())
 ```
-1. Turn a 4% yearly target into a daily one, `0.04 / 252`.
+1. Turn a 4% yearly target into a daily one, `1.04 ** (1 / 252) - 1`, which compounds back to exactly 4%.
 2. `.clip(upper=0)` turns every return that beat the target into 0, leaving only shortfalls. Those days are *kept* as
    zeros, so they still count in `n`. A common mistake is to drop them, which divides by too few days and
    exaggerates the downside. A test catches that mistake.
@@ -305,7 +312,7 @@ Same square-root-of-time scaling as volatility.
 
 #### `sortino_ratio`
 ```python
-annual_excess = returns.mean() * periods - risk_free_rate
+annual_excess = (returns.mean() - _daily_rate(risk_free_rate, periods)) * periods
 annual_downside = downside_deviation(returns, annual_target=risk_free_rate, periods=periods)
 return _safe_ratio(annual_excess, annual_downside)
 ```

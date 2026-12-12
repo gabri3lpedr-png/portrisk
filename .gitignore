@@ -6,3 +6,4 @@ __pycache__/
 *.egg-info/
 # Local build prompt, used while working but not part of the project.
 STAGE1_PROMPT.md
+FINISH_PROMPT.md

@@ -10,14 +10,15 @@ Owner: a first-year finance student building this for his CV. This is his FIRST 
 He must be able to explain every line in an interview. Code quality matters more than feature count.
 
 ## Teaching rules (most important)
-- Build ONE stage at a time. Stop at the end of each stage and wait for the user to say "next stage".
+- Build Stages 2 to 6 in one run. Do not stop between stages unless a step needs the owner
+  (a decision, a login, or a failure you cannot fix).
 - Every function gets a docstring with: what it does in plain English, the formula, parameters,
   return value, and one tiny example.
 - Comments explain WHY, not what. Assume the reader knows basic Python but not pandas or finance maths.
 - Prefer readable over clever. No one-liners that hide logic. Short functions (under ~25 lines).
-- At the end of each stage, write `docs/learning/stageN.md` for a beginner: explain each new
-  function line by line, list the Python and pandas concepts used, and add 3 "try this" exercises.
-- Update `PROGRESS.md` at the end of each stage: what was built, test status, open questions.
+- No more per-stage learning notes. The docstrings do that job.
+- Commit at the end of every stage and update `PROGRESS.md` (what was built, test status, open
+  questions), so work can resume if the session ends.
 
 ## Structure
 ```

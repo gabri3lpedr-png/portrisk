@@ -6,6 +6,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from portrisk.returns import simple_returns
 from portrisk.risk import (
     drawdown,
     historical_cvar,
@@ -202,6 +203,13 @@ def test_max_drawdown_is_the_worst_fall_as_a_positive_number() -> None:
     returns = pd.Series([0.10, -0.20, 0.10])
 
     assert max_drawdown(returns) == pytest.approx(0.20)
+
+
+def test_max_drawdown_from_prices_by_hand() -> None:
+    """Prices 100, 120, 90, 110: the worst fall is 120 to 90, which is 25%."""
+    returns = simple_returns(pd.Series([100.0, 120.0, 90.0, 110.0]))
+
+    assert max_drawdown(returns) == pytest.approx(0.25)
 
 
 def test_max_drawdown_spans_several_days() -> None:
