@@ -59,4 +59,28 @@
    another download.
 3. Still open from Stage 1: no GitHub remote yet, so the commits exist only on this laptop.
 
-## Stage 3: correlation, covariance, portfolio variance, validation vs FinanceToolkit (not started)
+### Changed on 12 Dec 2026
+- The annual risk-free rate becomes a daily rate by compounding, `(1 + rf) ** (1/252) - 1`, instead of `rf / 252`.
+  Sharpe ratios move by less than 0.01.
+- Sharpe and Sortino return 0, not NaN, when there is no risk to divide by. With no data they still return NaN.
+- New `beta` and `tracking_error`. Both, plus correlation, are now rows in the `benchmark_comparison` table.
+- `docs/learning/stage2.md` is updated to match. Teaching notes stop here, by the owner's decision.
+
+## Stage 3: correlation, covariance, portfolio variance, validation (complete, 12 Dec 2026)
+
+### What was built
+- `matrices.py`: `correlation_matrix`, `covariance_matrix`, `portfolio_variance`, `portfolio_volatility`.
+- `notebooks/validation.ipynb`: portrisk against FinanceToolkit 2.4.4 on the default portfolio.
+- `notebooks/demo.ipynb`: Stage 3 section.
+
+### Test status
+- 118 of 118 tests pass, with no network access.
+
+### Validation result (752 daily returns, 13 Dec 2023 to 11 Dec 2026)
+- Volatility, VaR, CVaR, maximum drawdown, Sharpe and Sortino all match FinanceToolkit to at least 6 decimals. Its
+  functions were given our daily portfolio returns, so this checks the formulas, not the data.
+- SPY maximum drawdown in the COVID crash: 33.72%, from 19 Feb to 23 Mar 2020 (expected: roughly 34%).
+- Portfolio volatility from the covariance matrix equals the one from daily returns: 16.43%.
+- FinanceToolkit needed no API key. It is installed in `.venv` only and is not a dependency.
+
+## Stage 4: Risk Score (not started)
