@@ -27,13 +27,7 @@ from portrisk.risk import (
     volatility,
 )
 from portrisk.score import SCORE_SETTINGS, risk_level, risk_score, sub_scores
-
-DEFAULT_PORTFOLIO = pd.DataFrame(
-    {
-        "Ticker": ["AAPL", "MSFT", "NVDA", "JPM", "XOM", "GLD", "TLT"],
-        "Weight": [0.20, 0.20, 0.15, 0.15, 0.10, 0.10, 0.10],
-    }
-)
+from presets import CUSTOM, CUSTOM_DESCRIPTION, DEFAULT_PRESET, PRESETS, preset_table
 
 # With fewer days than this, the worst 5% is only one or two days.
 MINIMUM_DAYS = 30
@@ -132,35 +126,79 @@ def get_prices(tickers: list[str], start: str, end: str) -> pd.DataFrame:
     return prices
 
 
-def reset_portfolio() -> None:
-    """Put the example portfolio back in the editable table.
+def load_preset(name: str) -> None:
+    """Fill the holdings table with a preset and forget any edits.
 
     Formula: none.
 
+    Parameters:
+        name: A name from presets.PRESETS.
+
     Example:
-        Clicking "Reset to example" calls this before the page is redrawn.
+        load_preset("Energy transition") puts ICLN in the first row.
     """
+    st.session_state["table_preset"] = name
     # Streamlit remembers edits under the table's key. A new key is a new table,
     # so the edits are forgotten.
     st.session_state["table_version"] = st.session_state.get("table_version", 0) + 1
 
 
-def read_holdings() -> pd.DataFrame:
-    """Show the editable table of tickers and weights.
+def choose_preset() -> None:
+    """React to a click on the preset selector.
+
+    Formula: none.
+
+    Example:
+        Choosing "Custom" keeps the holdings, ready to be edited.
+    """
+    if st.session_state["preset"] != CUSTOM:
+        load_preset(st.session_state["preset"])
+
+
+def mark_as_custom() -> None:
+    """Switch the preset selector to "Custom".
+
+    Formula: none.
+
+    Example:
+        Changing a weight calls this, because the table is no longer the preset.
+    """
+    st.session_state["preset"] = CUSTOM
+
+
+def reset_portfolio() -> None:
+    """Go back to the default preset.
+
+    Formula: none.
+
+    Example:
+        Clicking "Reset to default" calls this before the page is redrawn.
+    """
+    st.session_state["preset"] = DEFAULT_PRESET
+    load_preset(DEFAULT_PRESET)
+
+
+def read_holdings() -> tuple[str, pd.DataFrame]:
+    """Show the preset selector and the editable table of tickers and weights.
 
     Formula: none.
 
     Returns:
-        The table as the user left it. It is not checked yet.
+        The name of the active preset, and the table as the user left it. The table
+        is not checked yet.
 
     Example:
         Without any changes, the first row is AAPL with a weight of 0.20.
     """
     st.header("Holdings", anchor=False)
+    # The functions given to on_change and on_click run before the page is redrawn,
+    # so the selector and the table always agree.
+    preset = st.radio("Preset", [*PRESETS, CUSTOM], key="preset", on_change=choose_preset)
     st.caption("Use Yahoo Finance tickers. A weight of 0.20 means 20%.")
     table = st.data_editor(
-        DEFAULT_PORTFOLIO,
+        preset_table(st.session_state.get("table_preset", DEFAULT_PRESET)),
         key=f"holdings_{st.session_state.get('table_version', 0)}",
+        on_change=mark_as_custom,
         num_rows="dynamic",
         hide_index=True,
         column_config={
@@ -169,8 +207,8 @@ def read_holdings() -> pd.DataFrame:
         },
     )
     st.caption(f"Weights add up to {table['Weight'].sum():.2f}. They must add up to 1.")
-    st.button("Reset to example", on_click=reset_portfolio, width="stretch")
-    return table
+    st.button("Reset to default", on_click=reset_portfolio, width="stretch")
+    return preset, table
 
 
 def read_sidebar() -> dict:
@@ -185,7 +223,7 @@ def read_sidebar() -> dict:
         Without any changes, read_sidebar()["benchmark"] is "SPY".
     """
     with st.sidebar:
-        table = read_holdings()
+        preset, table = read_holdings()
 
         st.header("Comparison", anchor=False)
         st.caption("What to measure against, and how far back to look.")
@@ -198,6 +236,7 @@ def read_sidebar() -> dict:
         confidence = st.selectbox("VaR confidence (%)", [90, 95, 99], index=1)
 
     return {
+        "preset": preset,
         "table": table,
         "benchmark": benchmark,
         "years": years,
@@ -638,6 +677,28 @@ def show_period(returns: pd.Series) -> None:
     )
 
 
+def show_preset(name: str) -> None:
+    """Show which preset is active, as a coloured badge with its description.
+
+    Formula: none.
+
+    Parameters:
+        name: A name from presets.PRESETS, or "Custom".
+
+    Example:
+        The badge of "Energy transition" is green. The default preset's is blue.
+    """
+    if name == CUSTOM:
+        badge, description = "custom", CUSTOM_DESCRIPTION
+    else:
+        badge, description = PRESETS[name]["badge"], PRESETS[name]["description"]
+    st.markdown(
+        f'<div class="preset"><span class="preset-badge preset-{badge}">Portfolio: {name}</span>'
+        f"<span>{description}</span></div>",
+        unsafe_allow_html=True,
+    )
+
+
 def show_footer(excel_file: bytes) -> None:
     """Show the method in short, the links and the Excel download.
 
@@ -757,6 +818,7 @@ def main() -> None:
         show_brand()
 
     choices = read_sidebar()
+    show_preset(choices["preset"])
     try:
         assets, portfolio, benchmark = load_returns(choices)
     except ValueError as error:

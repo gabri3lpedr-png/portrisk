@@ -7,6 +7,11 @@
   --line: #dfe4e9;
   --ink: #12181d;
   --muted: #56616b; /* the lightest grey used for words: over 4.5:1 on the page colour */
+
+  /* One colour per preset. The green leans to teal, to stay apart from "Low risk". */
+  --preset-default: #0f6a9c;
+  --preset-energy: #0b7a66;
+  --preset-custom: #56616b;
 }
 
 /* ---------- page ---------- */
@@ -35,6 +40,11 @@
 
 [data-testid="stAlert"] {
   margin-top: 16px;
+}
+
+/* Streamlit's empty radio circles almost vanish on the grey sidebar. */
+.st-key-preset label > div > div:first-child {
+  box-shadow: 0 0 0 1px #7b8791;
 }
 
 /* ---------- header ---------- */
@@ -80,6 +90,36 @@
 .period span {
   color: var(--muted);
   font-size: 14px;
+}
+
+/* ---------- active preset ---------- */
+
+.preset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+  margin-top: 8px;
+  color: var(--ink);
+}
+
+.preset-badge {
+  padding: 4px 12px;
+  border-radius: 6px;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.preset-default {
+  background: var(--preset-default);
+}
+
+.preset-energy {
+  background: var(--preset-energy);
+}
+
+.preset-custom {
+  background: var(--preset-custom);
 }
 
 /* ---------- tabs ---------- */

@@ -15,6 +15,7 @@ dashboard on top of it shows the results, including a single Risk Score from 0 (
 - Correlation and covariance matrices, and portfolio volatility from the covariance matrix
 - A Risk Score checked against five reference portfolios
 - A dashboard with editable weights, seven charts and an Excel download
+- Two preset portfolios to compare: a diversified sample (the default) and Energy transition
 
 ## Install and run
 
