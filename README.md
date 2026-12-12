@@ -1,5 +1,7 @@
 # portrisk
 
+**Live app:** https://portrisk-kr5rsvrw2pzvfctrwt4fsz.streamlit.app/
+
 portrisk is a Python library that measures the risk of an investment portfolio from its price history. A Streamlit
 dashboard on top of it shows the results, including a single Risk Score from 0 (safest) to 100 (riskiest).
 
