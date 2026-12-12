@@ -132,4 +132,24 @@ Nobody but the owner can do this, because it needs his GitHub and Streamlit logi
 Yahoo Finance sometimes blocks shared cloud servers. If prices do not load there but do on this laptop, that is the
 likely cause. Wait and reload the page.
 
-## Stage 6: README, methodology, interview prep (not started)
+## Stage 6: README, methodology, interview prep (complete, 12 Dec 2026)
+
+### What was built
+- `README.md` with a real dashboard screenshot (`docs/dashboard.png`), and `LICENSE` (MIT).
+- `docs/methodology.md`: formulas, conventions, score design, calibration, validation, limitations.
+- `docs/interview_prep.md`: 15 likely questions with answers.
+
+## Final status
+- All six stages are complete. 163 of 163 tests pass, with no network access.
+- Risk Scores: Cash 0.0, 60/40 19.8, S&P 500 28.6, NVIDIA 73.7, Bitcoin 81.5. Default portfolio 26.7.
+- Left for the owner: push to GitHub and deploy (see **Deploy** in Stage 5), then add the app's link to the README.
+
+### Draft CV bullets
+- Built a Python portfolio risk library and Streamlit dashboard covering volatility, VaR, CVaR, drawdown, Sharpe and
+  covariance, with 163 automated tests; six key metrics match an independent library to 6 decimal places.
+- Designed a 0-100 Risk Score and checked it on five reference portfolios over 3 years of daily data; it ranked them in the
+  expected order, from cash (0.0) and a 60/40 fund (19.8) to the S&P 500 (28.6), NVIDIA (73.7) and Bitcoin (81.5).
+
+### Possible next steps
+- Test the VaR out of sample: count how often later losses exceed it.
+- Use the actual 3-month Treasury yield instead of a fixed 4%.

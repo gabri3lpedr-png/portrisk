@@ -31,10 +31,13 @@ portrisk/
 │   ├── performance.py   # Sharpe, Sortino, benchmark comparison
 │   ├── matrices.py      # correlation, covariance, portfolio variance
 │   └── score.py         # Risk Score out of 100
-├── app/streamlit_app.py
-├── notebooks/demo.ipynb
+├── app/
+│   ├── streamlit_app.py # page layout and inputs
+│   └── charts.py        # plotly charts
+├── scripts/calibrate_score.py
+├── notebooks/           # demo.ipynb, validation.ipynb
 ├── tests/
-├── docs/learning/
+├── docs/                # methodology, calibration, interview prep, learning/
 ├── data/cache/          # gitignored
 ├── pyproject.toml
 ├── requirements.txt
