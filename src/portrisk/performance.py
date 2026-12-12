@@ -8,7 +8,7 @@ from portrisk.risk import historical_var, max_drawdown, volatility
 # Below this, a risk figure is treated as zero. Computers store decimals
 # approximately, so returns that never change can give a volatility of about
 # 1e-17 instead of exactly 0. Real daily volatility is near 0.01, far above this.
-_ZERO_RISK = 1e-12
+ZERO_RISK = 1e-12
 
 
 def _daily_rate(annual_rate: float, periods: int = 252) -> float:
@@ -55,7 +55,7 @@ def _safe_ratio(reward: float, risk: float) -> float:
 
     # Dividing by zero risk gives infinity, which would look like a perfect
     # score. No risk was taken, so no reward for risk was earned: report 0.
-    if risk < _ZERO_RISK:
+    if risk < ZERO_RISK:
         return 0.0
     return float(reward / risk)
 
@@ -221,7 +221,7 @@ def beta(portfolio: pd.Series, benchmark: pd.Series) -> float:
     benchmark_variance = benchmark.var(ddof=1)
 
     # With a flat benchmark there are no moves to respond to, so beta is unknown.
-    if pd.isna(benchmark_variance) or benchmark_variance < _ZERO_RISK**2:
+    if pd.isna(benchmark_variance) or benchmark_variance < ZERO_RISK**2:
         return float("nan")
     return float(portfolio.cov(benchmark) / benchmark_variance)
 

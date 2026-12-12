@@ -132,7 +132,7 @@ all is different: the code then returns `NaN` ("not a number"), so VaR of an emp
 | `raise ValueError(...)` | Stop with an error message, rather than return a wrong answer | |
 | `round(x, 10)` | Round to 10 decimal places | `round(0.19999999999999996, 10)` gives `0.2` |
 | `x ** y` | `x` to the power of `y` | `1.1 ** 2` gives `1.21` |
-| `_ZERO_RISK = 1e-12` | A *constant*: a value set once at the top of a file. `1e-12` means 0.000000000001 | |
+| `ZERO_RISK = 1e-12` | A *constant*: a value set once at the top of a file. `1e-12` means 0.000000000001 | |
 
 **Functions that call themselves.** `annualised_return`, `sharpe_ratio` and `sortino_ratio` start with:
 
@@ -241,9 +241,9 @@ avoids printing `-0.0` when nothing was lost (`-0.0` is a real thing computers c
 
 ### `performance.py`
 
-#### `_ZERO_RISK` and `_safe_ratio`
+#### `ZERO_RISK` and `_safe_ratio`
 ```python
-_ZERO_RISK = 1e-12
+ZERO_RISK = 1e-12
 ```
 Returns that never change *should* have a volatility of exactly 0, but approximate decimals can give something like
 `1e-17` instead. Anything below `1e-12` is treated as zero. Real daily volatility is near `0.01`, far above this.
@@ -251,7 +251,7 @@ Returns that never change *should* have a volatility of exactly 0, but approxima
 ```python
 if pd.isna(risk):
     return float("nan")
-if risk < _ZERO_RISK:
+if risk < ZERO_RISK:
     return 0.0
 return float(reward / risk)
 ```

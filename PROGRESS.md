@@ -83,4 +83,24 @@
 - Portfolio volatility from the covariance matrix equals the one from daily returns: 16.43%.
 - FinanceToolkit needed no API key. It is installed in `.venv` only and is not a dependency.
 
-## Stage 4: Risk Score (not started)
+## Stage 4: Risk Score and calibration (complete, 12 Dec 2026)
+
+### What was built
+- `score.py`: `SCORE_SETTINGS` (all anchors and weights), `scale_to_100`, `sub_scores`, `risk_score`, `risk_level`.
+- `scripts/calibrate_score.py`: scores the reference portfolios and writes `docs/calibration.md`.
+
+### Calibration
+- The references rank in the required order with the original anchors, so **no anchor was changed**:
+  Cash 0.0, 60/40 19.8, SPY 28.6, NVDA 73.7, Bitcoin 81.5. The default portfolio scores 26.7.
+- Over these three years NVDA was slightly more volatile than Bitcoin (51.9% against 48.6%). Bitcoin ranks higher
+  because of its deeper drawdown (63.6% against 47.5%) and lower Sharpe ratio.
+
+### Decisions
+- The VaR in the score is always the historical one at 95%, so scores stay comparable.
+- With zero volatility the Sharpe sub-score is set to 0. Otherwise Sharpe = 0 would give cash 8 points of risk.
+- The words for a score (low below 20, moderate below 40, high below 60, then very high) are a judgement.
+
+### Test status
+- 144 of 144 tests pass, with no network access.
+
+## Stage 5: Streamlit dashboard (not started)
