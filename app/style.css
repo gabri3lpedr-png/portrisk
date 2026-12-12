@@ -122,6 +122,15 @@
   background: var(--preset-custom);
 }
 
+/* The prompt shown while a custom portfolio is incomplete. */
+.st-key-card_prompt {
+  margin-top: 16px;
+}
+
+.st-key-card_prompt h2 {
+  margin-bottom: 8px;
+}
+
 /* ---------- tabs ---------- */
 
 [data-testid="stTabs"] {

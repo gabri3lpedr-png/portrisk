@@ -4,9 +4,10 @@ import pandas as pd
 
 DEFAULT_PRESET = "Diversified sample (default)"
 
-# Shown when the user has changed the table, so it has no weights of its own.
+# For portfolios typed by the user, so it has no weights of its own.
 CUSTOM = "Custom"
 CUSTOM_DESCRIPTION = "Your own tickers and weights."
+EMPTY_ROWS = 3
 
 # "badge" is the last part of a class name in style.css, which sets the colour.
 PRESETS = {
@@ -59,3 +60,22 @@ def preset_table(name: str) -> pd.DataFrame:
     """
     weights = PRESETS[name]["weights"]
     return pd.DataFrame({"Ticker": list(weights.keys()), "Weight": list(weights.values())})
+
+
+def empty_table() -> pd.DataFrame:
+    """Make the blank table that "Custom" starts from.
+
+    Formula: none.
+
+    Returns:
+        Three empty rows, with columns "Ticker" and "Weight".
+
+    Example:
+        empty_table()["Weight"].sum() is 0, because nothing is filled in yet.
+    """
+    blank = [None] * EMPTY_ROWS
+    # An empty column has no values to guess its type from, so the types are given.
+    # Otherwise the table would not know that "Weight" takes numbers.
+    return pd.DataFrame(
+        {"Ticker": pd.Series(blank, dtype="str"), "Weight": pd.Series(blank, dtype="float")}
+    )

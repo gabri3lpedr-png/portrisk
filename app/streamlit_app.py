@@ -27,7 +27,14 @@ from portrisk.risk import (
     volatility,
 )
 from portrisk.score import SCORE_SETTINGS, risk_level, risk_score, sub_scores
-from presets import CUSTOM, CUSTOM_DESCRIPTION, DEFAULT_PRESET, PRESETS, preset_table
+from presets import (
+    CUSTOM,
+    CUSTOM_DESCRIPTION,
+    DEFAULT_PRESET,
+    PRESETS,
+    empty_table,
+    preset_table,
+)
 
 # With fewer days than this, the worst 5% is only one or two days.
 MINIMUM_DAYS = 30
@@ -127,12 +134,12 @@ def get_prices(tickers: list[str], start: str, end: str) -> pd.DataFrame:
 
 
 def load_preset(name: str) -> None:
-    """Fill the holdings table with a preset and forget any edits.
+    """Fill the holdings table with a preset, or empty it, and forget any edits.
 
     Formula: none.
 
     Parameters:
-        name: A name from presets.PRESETS.
+        name: A name from presets.PRESETS, or "Custom" for an empty table.
 
     Example:
         load_preset("Energy transition") puts ICLN in the first row.
@@ -149,20 +156,21 @@ def choose_preset() -> None:
     Formula: none.
 
     Example:
-        Choosing "Custom" keeps the holdings, ready to be edited.
+        Choosing "Custom" empties the table, ready for a new portfolio.
     """
-    if st.session_state["preset"] != CUSTOM:
-        load_preset(st.session_state["preset"])
+    load_preset(st.session_state["preset"])
 
 
 def mark_as_custom() -> None:
-    """Switch the preset selector to "Custom".
+    """Switch the preset selector to "Custom" and keep the edited table.
 
     Formula: none.
 
     Example:
         Changing a weight calls this, because the table is no longer the preset.
     """
+    # Streamlit calls choose_preset only when the user clicks the selector, not when
+    # the code changes it. So this does not empty the table.
     st.session_state["preset"] = CUSTOM
 
 
@@ -195,18 +203,23 @@ def read_holdings() -> tuple[str, pd.DataFrame]:
     # so the selector and the table always agree.
     preset = st.radio("Preset", [*PRESETS, CUSTOM], key="preset", on_change=choose_preset)
     st.caption("Use Yahoo Finance tickers. A weight of 0.20 means 20%.")
+    start = st.session_state.get("table_preset", DEFAULT_PRESET)
     table = st.data_editor(
-        preset_table(st.session_state.get("table_preset", DEFAULT_PRESET)),
+        empty_table() if start == CUSTOM else preset_table(start),
         key=f"holdings_{st.session_state.get('table_version', 0)}",
         on_change=mark_as_custom,
         num_rows="dynamic",
         hide_index=True,
+        # Empty cells would otherwise show the word "None".
+        placeholder="",
         column_config={
             "Ticker": st.column_config.TextColumn(help="Yahoo Finance symbol, e.g. AAPL"),
             "Weight": st.column_config.NumberColumn(format="%.2f", help="0.20 means 20%"),
         },
     )
     st.caption(f"Weights add up to {table['Weight'].sum():.2f}. They must add up to 1.")
+    if preset == CUSTOM:
+        st.caption("Enter any Yahoo Finance tickers and weights that add up to 100%.")
     st.button("Reset to default", on_click=reset_portfolio, width="stretch")
     return preset, table
 
@@ -689,14 +702,64 @@ def show_preset(name: str) -> None:
         The badge of "Energy transition" is green. The default preset's is blue.
     """
     if name == CUSTOM:
-        badge, description = "custom", CUSTOM_DESCRIPTION
+        label, badge, description = "Custom portfolio", "custom", CUSTOM_DESCRIPTION
     else:
-        badge, description = PRESETS[name]["badge"], PRESETS[name]["description"]
+        preset = PRESETS[name]
+        label, badge, description = f"Portfolio: {name}", preset["badge"], preset["description"]
     st.markdown(
-        f'<div class="preset"><span class="preset-badge preset-{badge}">Portfolio: {name}</span>'
+        f'<div class="preset"><span class="preset-badge preset-{badge}">{label}</span>'
         f"<span>{description}</span></div>",
         unsafe_allow_html=True,
     )
+
+
+def describe_next_step(table: pd.DataFrame, error: str) -> str:
+    """Say what is still missing from a custom portfolio.
+
+    Formula: none.
+
+    Parameters:
+        table: The edited table, with columns "Ticker" and "Weight".
+        error: Why the portfolio cannot be used yet. It is the answer when the table
+            itself is complete, e.g. when a ticker does not exist.
+
+    Returns:
+        One or two sentences.
+
+    Example:
+        Weights of 0.5 and 0.4 give "Your weights add up to 90.0% so far. ..."
+    """
+    filled = table.dropna(how="all")
+    total = filled["Weight"].sum()
+    if filled.empty:
+        return "Start by typing a ticker, such as AAPL, in the first row."
+    if filled.isna().any(axis=None):
+        return "Every row needs both a ticker and a weight."
+    # The same tolerance as validate_weights, because decimals are stored inexactly.
+    if abs(total - 1) > 1e-6:
+        return f"Your weights add up to {total:.1%} so far. They need to add up to 100%."
+    return error
+
+
+def show_custom_prompt(table: pd.DataFrame, error: str) -> None:
+    """Invite the user to fill in the table, in place of the results.
+
+    Formula: none.
+
+    Parameters:
+        table: The edited table.
+        error: Why the portfolio cannot be used yet.
+
+    Example:
+        This is what "Custom" shows until the tickers and weights are valid.
+    """
+    with card("prompt"):
+        st.header("Build your own portfolio", anchor=False)
+        st.markdown(
+            "Fill in the Holdings table in the sidebar with Yahoo Finance tickers and weights. "
+            "A weight of 0.40 means 40%. Your Risk Score and charts will appear here."
+        )
+        st.markdown(f"**Next step:** {describe_next_step(table, error)}")
 
 
 def show_footer(excel_file: bytes) -> None:
@@ -822,8 +885,12 @@ def main() -> None:
     try:
         assets, portfolio, benchmark = load_returns(choices)
     except ValueError as error:
-        # A typo is the user's to fix, so explain it instead of crashing.
-        st.error(str(error))
+        # An unfinished custom portfolio is not a mistake, so it gets a prompt. Any other
+        # error is a typo for the user to fix, so explain it instead of crashing.
+        if choices["preset"] == CUSTOM:
+            show_custom_prompt(choices["table"], str(error))
+        else:
+            st.error(str(error))
         st.stop()
 
     with period:

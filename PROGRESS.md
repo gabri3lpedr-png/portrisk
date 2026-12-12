@@ -164,16 +164,17 @@ likely cause. Wait and reload the page.
 
 ### What was built
 - `app/presets.py`: the default portfolio, moved here unchanged, and "Energy transition". A new preset is one new entry.
-- Sidebar: a preset selector. Editing the table switches it to "Custom", and "Reset to default" goes back.
+- Sidebar: a preset selector. Editing the table switches it to "Custom" and keeps the edits. Choosing "Custom" starts
+  from an empty table, with a prompt in place of the charts. "Reset to default" goes back.
 - Main page: a badge under the header with the active preset. Blue is the default, green is Energy transition.
-- `tests/test_presets.py`: 7 tests.
+- `tests/test_presets.py`: 12 tests.
 
 ### Results (752 daily returns, 13 Dec 2023 to 11 Dec 2026, risk-free rate 4%)
 - Diversified sample 26.7 (moderate risk). Energy transition 49.3 (high risk).
 - All eight Energy transition tickers have the full three years of prices.
 
 ### Test status
-- 170 of 170 tests pass, with no network access.
+- 175 of 175 tests pass, with no network access.
 
 ## Final status
 - All six stages are complete. 163 of 163 tests pass, with no network access.
