@@ -10,6 +10,13 @@ readme = "README.md"
 requires-python = ">=3.11"
 dependencies = ["pandas", "numpy", "scipy", "yfinance"]
 
+[project.optional-dependencies]
+# Only needed for the MCP server that lets AI agents use the paid API.
+mcp = ["mcp>=2,<3", "x402[httpx,evm]>=2.31,<3"]
+
+[project.scripts]
+portrisk-mcp = "portrisk_mcp.server:main"
+
 [tool.setuptools.packages.find]
 where = ["src"]
 

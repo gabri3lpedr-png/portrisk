@@ -210,4 +210,7 @@ likely cause. Wait and reload the page.
 1. Done (16 Dec 2026): live at https://portrisk-production.up.railway.app. One real paid call on Base Sepolia
    settled through the PayAI facilitator (tx 0x28f71bd5...968b1). Test script: `scripts/pay_test.py`.
 2. Mainnet: needs a Coinbase Developer Platform API key and a small change to send it to the facilitator.
-3. Later: wrap the endpoint as an MCP tool and list it in x402 and MCP directories.
+3. MCP tool built (16 Dec 2026): `src/portrisk_mcp/`, one tool, `portfolio_risk`. It takes tickers and weights,
+   downloads prices on the user's computer, pays the API through x402 (capped by PORTRISK_MAX_PRICE) and
+   returns the results. Setup in `src/portrisk_mcp/README.md`; 4 tests in `tests/test_mcp.py`.
+4. Next: list the API and the MCP server in x402 and MCP directories.
