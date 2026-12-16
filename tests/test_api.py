@@ -144,3 +144,20 @@ def test_bad_wallet_address_is_refused(monkeypatch: pytest.MonkeyPatch) -> None:
 
     with pytest.raises(ValueError):
         api.payments.load_settings()
+
+
+def test_openapi_lists_the_price_for_directories(paid_client: TestClient) -> None:
+    """x402 directories read the price from /openapi.json before paying anything."""
+    schema = paid_client.get("/openapi.json").json()
+    operation = schema["paths"]["/v1/risk"]["post"]
+
+    assert operation["x-payment-info"]["price"]["amount"] == "0.050000"
+    assert "402" in operation["responses"]
+    assert "x-guidance" in schema["info"]
+
+
+def test_well_known_lists_the_paid_endpoint(paid_client: TestClient) -> None:
+    body = paid_client.get("/.well-known/x402").json()
+
+    assert body["version"] == 1
+    assert body["resources"][0].endswith("/v1/risk")
