@@ -41,7 +41,7 @@ Up to 50 tickers.
 | `PAY_TO_ADDRESS` | not set | Wallet that receives payments. Not set = API is free. |
 | `X402_NETWORK` | `eip155:84532` | Base Sepolia test network. `eip155:8453` is Base mainnet. |
 | `PRICE_PER_CALL` | `$0.05` | Price in US dollars, paid in USDC. |
-| `FACILITATOR_URL` | `https://x402.org/facilitator` | Free test-network facilitator. |
+| `FACILITATOR_URL` | `https://facilitator.payai.network` | Free test-network facilitator (PayAI). |
 
 ## Run it locally
 

@@ -22,8 +22,9 @@ from x402.mechanisms.evm.exact import ExactEvmServerScheme
 TESTNET = "eip155:84532"
 # Base mainnet: real USDC.
 MAINNET = "eip155:8453"
-# Free facilitator for the test network. It needs no account or keys.
-TESTNET_FACILITATOR = "https://x402.org/facilitator"
+# Free facilitator for the test network. It needs no account or keys. The
+# x402.org one was tried first, but its settlements kept failing in Dec 2026.
+TESTNET_FACILITATOR = "https://facilitator.payai.network"
 
 
 @dataclass

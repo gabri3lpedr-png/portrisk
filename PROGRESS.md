@@ -207,6 +207,7 @@ likely cause. Wait and reload the page.
 - 154 of 154 tests pass (library + API), without the dashboard tests that need Streamlit.
 
 ### Open questions
-1. Deploy to Railway and run one real payment on the test network.
+1. Done (16 Dec 2026): live at https://portrisk-production.up.railway.app. One real paid call on Base Sepolia
+   settled through the PayAI facilitator (tx 0x28f71bd5...968b1). Test script: `scripts/pay_test.py`.
 2. Mainnet: needs a Coinbase Developer Platform API key and a small change to send it to the facilitator.
 3. Later: wrap the endpoint as an MCP tool and list it in x402 and MCP directories.

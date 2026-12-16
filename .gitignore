@@ -13,3 +13,5 @@ UI_PROMPT.md
 .claude/skills/
 portrisk-design-skills/
 portrisk-design-skills.zip
+# Throwaway test-network wallet key used by scripts/pay_test.py. Never commit a key.
+.test-wallet-key
