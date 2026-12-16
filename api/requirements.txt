@@ -1,0 +1,6 @@
+# Extra packages for the API only. The portrisk library itself is installed from pyproject.toml.
+fastapi
+uvicorn[standard]
+# The x402 payment SDK. Kept below version 3, because a new major version
+# can change how payments are checked, which is not something to get by surprise.
+x402[fastapi,evm,httpx]>=2.31,<3

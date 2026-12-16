@@ -190,3 +190,23 @@ likely cause. Wait and reload the page.
 ### Possible next steps
 - Test the VaR out of sample: count how often later losses exceed it.
 - Use the actual 3-month Treasury yield instead of a fixed 4%.
+
+## Paid API for AI agents (in progress, 16 Dec 2026)
+
+### What was built
+- `api/`: a FastAPI web service around the library. `POST /v1/risk` takes daily prices and weights and returns
+  portfolio and per-asset risk figures, correlations and the Risk Score. Details in `api/README.md`.
+- `api/payments.py`: x402 paywall, $0.05 USDC per call, on the Base Sepolia test network by default.
+  All settings come from environment variables.
+- The buyer sends the prices, so no market data is resold. Output is analytics only.
+- `api/Dockerfile`, `railway.json`, `.dockerignore`: deployment to Railway.
+- `tests/test_api.py`: 10 tests, including the 402 price quote, with the facilitator faked so no network is needed.
+  They are skipped if the API packages are not installed.
+
+### Test status
+- 154 of 154 tests pass (library + API), without the dashboard tests that need Streamlit.
+
+### Open questions
+1. Deploy to Railway and run one real payment on the test network.
+2. Mainnet: needs a Coinbase Developer Platform API key and a small change to send it to the facilitator.
+3. Later: wrap the endpoint as an MCP tool and list it in x402 and MCP directories.

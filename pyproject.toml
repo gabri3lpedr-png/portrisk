@@ -15,5 +15,5 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-# Lets the tests import the dashboard, which is not part of the installed library.
-pythonpath = ["app"]
+# Lets the tests import the dashboard and the API, which are not part of the installed library.
+pythonpath = ["app", "."]
